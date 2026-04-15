@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Wish, Sonakshi! ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root { --p-bg: #fff0f6; --p-accent: #ff85a1; --p-dark: #d81b60; }
+        body { margin: 0; background: radial-gradient(circle, #ffffff, #ffe4ef); height: 100vh; display: flex; justify-content: center; align-items: center; font-family: 'Poppins', sans-serif; overflow: hidden; }
+
+        /* Candle Stage */
+        .candle-container { text-align: center; cursor: pointer; z-index: 100; transition: 0.5s; width: 100%; }
+        .instruction-top { color: var(--p-dark); font-weight: 600; font-size: 1.5rem; margin-bottom: 5px; }
+        .instruction-bottom { color: var(--p-dark); font-weight: 400; font-size: 1.1rem; margin-bottom: 40px; opacity: 0.9; }
+        
+        .candle { width: 35px; height: 110px; background: linear-gradient(#ff85a1, #d81b60); border-radius: 8px; position: relative; margin: 0 auto; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .flame { width: 20px; height: 30px; background: #ffcc00; border-radius: 50% 50% 20% 20%; position: absolute; top: -30px; left: 7.5px; animation: flicker 0.1s infinite alternate; box-shadow: 0 0 20px #ffcc00; }
+        @keyframes flicker { 0% { transform: scale(1); } 100% { transform: scale(1.1) rotate(2deg); } }
+
+        /* Main Card */
+        .card { background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 40px; padding: 40px 25px; text-align: center; box-shadow: 0 40px 100px rgba(255,133,161,0.25); display: none; max-width: 400px; width: 85%; z-index: 10; }
+        h1 { font-family: 'Great Vibes', cursive; font-size: 4.5rem; color: var(--p-dark); margin: 0; }
+        .wish { font-size: 1.05rem; color: #5d4037; line-height: 1.6; margin: 20px 0; }
+        
+        .footer-info { margin-top: 30px; border-top: 1px solid rgba(216,27,96,0.1); padding-top: 15px; font-size: 0.85rem; color: #5d4037; }
+        .scientist-note { font-style: italic; color: var(--p-dark); margin-top: 5px; font-weight: 500; }
+        
+        /* Butterflies */
+        .butterfly-bg { position: absolute; font-size: 28px; pointer-events: none; z-index: 1; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+    <div class="candle-container" id="stage1" onclick="blowCandle()">
+        <div class="instruction-top">Sonakshi, tap to blow</div>
+        <div class="instruction-bottom">the candle & make a wish! ✨</div>
+        <div class="candle">
+            <div class="flame" id="flame"></div>
+        </div>
+    </div>
+
+    <div class="card" id="card">
+        <div style="text-transform: uppercase; letter-spacing: 2px; color: var(--p-accent); font-weight: 600;">Happy Birthday</div>
+        <h1>Sonakshi</h1>
+        <p class="wish">Distance means so little when someone means so much. May your special day be filled with endless joy, laughter, and beautiful moments.</p>
+        <p style="font-style: italic; opacity: 0.8;">"Always stay classic." ✨</p>
+        
+        <div class="footer-info">
+            Created by <b>Ronak</b><br>
+            <div class="scientist-note">Specially for Sonakshi Singh</div>
+            <div style="font-size: 0.75rem; margin-top: 8px; opacity: 0.6;">(From your favorite Scientist 🔬)</div>
+        </div>
+    </div>
+
+    <script>
+        function initButterflies() {
+            const elements = ['🦋', '✨', '✨'];
+            for(let i=0; i<20; i++) {
+                let div = document.createElement('div');
+                div.className = 'butterfly-bg';
+                div.innerHTML = elements[Math.floor(Math.random() * elements.length)];
+                div.style.left = Math.random() * 100 + "vw";
+                div.style.top = Math.random() * 100 + "vh";
+                document.body.appendChild(div);
+                
+                // GSAP Floating Animation for Butterflies
+                gsap.to(div, { 
+                    y: "random(-120, 120)", 
+                    x: "random(-80, 80)", 
+                    rotation: "random(-30, 30)", 
+                    duration: "random(3, 6)", 
+                    repeat: -1, 
+                    yoyo: true, 
+                    ease: "sine.inOut" 
+                });
+            }
+        }
+
+        function blowCandle() {
+            document.getElementById('flame').style.display = 'none';
+            setTimeout(() => {
+                gsap.to("#stage1", { duration: 0.8, opacity: 0, scale: 0.8, onComplete: () => {
+                    document.getElementById('stage1').style.display = 'none';
+                    showCard();
+                }});
+            }, 400);
+        }
+
+        function showCard() {
+            const card = document.getElementById('card');
+            card.style.display = 'block';
+            gsap.from(card, { duration: 1.5, y: 50, opacity: 0, rotationX: -90, ease: "back.out(1.7)" });
+            
+            var duration = 5 * 1000;
+            var end = Date.now() + duration;
+            (function frame() {
+              confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff85a1', '#d81b60'] });
+              confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff85a1', '#d81b60'] });
+              if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+        initButterflies();
+    </script>
+</body>
+</html>
